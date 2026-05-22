@@ -394,7 +394,9 @@ func main() {
 
 	p.Send(tea.GenerationDoneMsg{})
 
-	err = io.CacheConversation(text_prompt + "\n" + responseContent)
+	// Only persist the user-controlled prompt history.
+	// Model output is untrusted and must not be replayed across runs via the shared cache.
+	err = io.CacheConversation(io.ConversationForCache(text_prompt, responseContent))
 	if err != nil {
 		log.Printf("Warning: Failed to cache conversation. Error: %v", err)
 	}

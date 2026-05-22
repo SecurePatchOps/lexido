@@ -16,6 +16,12 @@ const cacheDir = ".lexido"
 const cacheFile = "lexido_conversation_cache.txt"
 const keyringFile = "keyring.json"
 
+// ConversationForCache keeps only the user prompt in the shared cache.
+// Model output is untrusted and must not be replayed across runs.
+func ConversationForCache(prompt, response string) string {
+	return prompt
+}
+
 // Writes conversation to cache file
 func CacheConversation(conversation string) error {
 	filePath, err := GetFilePath(cacheFile)
